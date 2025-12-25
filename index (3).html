@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Caesar - Who Knows (Synced Lyrics)</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        #lyrics-display {
+            font-size: 2rem;
+            font-weight: bold;
+            height: 120px; /* Space para sa lyrics */
+            transition: all 0.5s ease;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        .active {
+            color: #fff;
+            text-shadow: 0 0 20px #ffffff66;
+            transform: scale(1.1);
+        }
+
+        .audio-container {
+            margin-top: 50px;
+        }
+
+        .instruction {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <p class="instruction">I-click ang play para mag-sync ang lyrics</p>
+    
+    <div id="lyrics-display">Magsisimula ang lyrics dito...</div>
+
+    <div class="audio-container">
+        <!-- Palitan ang source ng kanta mo -->
+        <audio id="myAudio" controls>
+            <source src="my_song.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script>
+        const audio = document.getElementById('myAudio');
+        const lyricsDisplay = document.getElementById('lyrics-display');
+
+        // Dito nakalagay ang bawat linya at kung anong segundo ito lalabas
+        const lyricsData = [
+            { time: 5, text: "Maybe we get married one day but," },
+            { time: 3, text: "who knows?" },
+            { time: 8, text: "think I'll take that thought to the grave but," },
+            { time: 11, text: "who knows?" },
+            { time: 16, text: "I know that I love you always, yeah," },
+            { time: 18, text: "girl you and I like that." },
+            { time: 34, text: "..." }
+        ];
+
+        // Function para i-update ang lyrics habang tumutugtog
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+            
+            // Hanapin ang tamang lyrics base sa oras ng audio
+            const currentLine = lyricsData.reduce((prev, curr) => {
+                if (currentTime >= curr.time) {
+                    return curr;
+                }
+                return prev;
+            });
+
+            if (lyricsDisplay.innerText !== currentLine.text) {
+                lyricsDisplay.style.opacity = 0; // Fade out effect
+                setTimeout(() => {
+                    lyricsDisplay.innerText = currentLine.text;
+                    lyricsDisplay.style.opacity = 1; // Fade in effect
+                    lyricsDisplay.classList.add('active');
+                }, 200);
+            }
+        });
+    </script>
+
+</body>
+</html>
